@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Asian Spices | Épicerie asiatique à Genève</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f8f8;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e67e22;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #e67e22;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #e67e22;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #d35400;
+        }
+        
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: #333;
+        }
+        
+        .section-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: #fff;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .service-card {
+            background-color: #f9f9f9;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-card h3 {
+            color: #e67e22;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        /* About Section */
+        .about {
+            background-color: #f8f8f8;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .about-text {
+            text-align: left;
+        }
+        
+        .about-image {
+            background: url('https://images.unsplash.com/photo-1610832958506-aa56368176cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover;
+            height: 400px;
+            border-radius: 8px;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            background-color: #fff;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .testimonial-card {
+            background-color: #f9f9f9;
+            padding: 2rem;
+            border-radius: 8px;
+            position: relative;
+        }
+        
+        .testimonial-card:before {
+            content: """;
+            font-size: 4rem;
+            color: #e67e22;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            opacity: 0.2;
+        }
+        
+        .testimonial-text {
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: #e67e22;
+        }
+        
+        .rating {
+            color: #f39c12;
+            margin-bottom: 1rem;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background-color: #f8f8f8;
+        }
+        
+        .contact-content {
+            text-align: center;
+        }
+        
+        .contact-info {
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .contact-item a {
+            color: #e67e22;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 3rem 0 1rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e67e22;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .footer-social a {
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<style id="safety">*{opacity:1!important;transform:none!important;visibility:visible!important;animation-delay:0s!important;transition:none!important;}</style></head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav class="container">
+            <div class="logo">New Asian Spices</div>
+            <ul class="nav-links">
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>New Asian Spices</h1>
+            <p>Découvrez les saveurs authentiques d'Asie dans le cœur de Genève</p>
+            <a href="#services" class="btn">Explorer nos épices</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Nos Services</h2>
+            <div class="section-content">
+                <p>Nous vous proposons une sélection d'épices et d'ingrédients asiatiques de qualité pour sublimer vos plats.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Épices Rares</h3>
+                    <p>Découvrez notre collection d'épices rares et difficilement trouvables ailleurs à Genève. Du safran du Kashmir aux graines de cardamome, nous sélectionnons les meilleures épices pour vos recettes.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Sauces Artisanales</h3>
+                    <p>Nos sauces sont préparées selon des recettes traditionnelles transmises de génération en génération. Sauce soja, nuoc nam, piment XO, trouvez la sauce parfaite pour vos plats asiatiques.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Thés Premium</h3>
+                    <p>Parcourez notre sélection de thés de qualité supérieure. Du thé vert japonais aux thés parfumés chinois, nous vous proposons une expérience gustative unique.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">À Propos de New Asian Spices</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Fondée en 2010, New Asian Spices est née de la passion de son fondateur pour la cuisine asiatique. Après des années de voyage à travers l'Asie, il a décidé de ramener à Genève les saveurs authentiques qu'il avait découvert.</p>
+                    <p>Nous nous engageons à vous fournir des produits de la plus haute qualité, sélectionnés directement auprès de producteurs locaux respectueux de traditions ancestrales. Chaque épice, chaque sauce, chaque thé a une histoire à raconter.</p>
+                    <p>Notre boutique, située au cœur de Genève, est un lieu de rencontre où les amateurs de cuisine asiatique peuvent partager leur passion et découvrir de nouvelles saveurs.</p>
+                </div>
+                <div class="about-image"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Avis de Nos Clients</h2>
+            <div class="section-content">
+                <p>Voici ce que nos clients disent de New Asian Spices (Note Google: 4.2/5)</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="rating">★★★★★</div>
+                    <p class="testimonial-text">"Un incroyable choix d'épices asiatiques! J'ai trouvé ici des ingrédients que je cherchais depuis des années. Le personnel est très compétent et donne d'excellents conseils."</p>
+                    <p class="testimonial-author">- Marie L., Genève</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">★★★★☆</div>
+                    <p class="testimonial-text">"New Asian Spices est devenu mon incontournable pour faire des plats asiatiques authentiques. Leurs sauces sont exceptionnelles, vraiment comme celles que j'ai goûtées en Asie."</p>
+                    <p class="testimonial-author">- Thomas P., Carouge</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">★★★★★</div>
+                    <p class="testimonial-text">"Une mine d'or pour les amateurs de cuisine asiatique! Leurs thés sont d'une qualité incroyable et leurs épices sont fraîches et parfumées. Je recommande vivement!"</p>
+                    <p class="testimonial-author">- Sophie M., Plainpalais</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contactez-Nous</h2>
+            <div class="contact-content">
+                <p>Nous sommes à votre disposition pour répondre à toutes vos questions concernant nos produits et services.</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h3>Adresse</h3>
+                        <p>Rue Caroline 7</p>
+                        <p>1227 Genève</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>Téléphone</h3>
+                        <a href="tel:+41223014049">+41 22 301 40 49</a>
+                    </div>
+                    <div class="contact-item">
+                        <h3>Horaires d'ouverture</h3>
+                        <p>Lundi-Samedi: 9h-18h</p>
+                        <p>Dimanche: Fermé</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">New Asian Spices</div>
+                    <p>Épicerie asiatique de qualité au cœur de Genève</p>
+                    <div class="footer-social">
+                        <a href="#">FB</a>
+                        <a href="#">IG</a>
+                        <a href="#">TW</a>
+                    </div>
+                </div>
+                <div>
+                    <h3>Liens Rapides</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#home" style="color: white; text-decoration: none;">Accueil</a></li>
+                        <li><a href="#services" style="color: white; text-decoration: none;">Services</a></li>
+                        <li><a href="#about" style="color: white; text-decoration: none;">À propos</a></li>
+                        <li><a href="#contact" style="color: white; text-decoration: none;">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Newsletter</h3>
+                    <p>Inscrivez-vous pour recevoir nos offres spéciales</p>
+                    <form style="display: flex; margin-top: 1rem;">
+                        <input type="email" placeholder="Votre email" style="padding: 8px; border: none; border-radius: 4px 0 0 4px;">
+                        <button type="submit" style="background-color: #e67e22; color: white; border: none; padding: 8px 15px; border-radius: 0 4px 4px 0; cursor: pointer;">S'inscrire</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 New Asian Spices. Tous droits réservés.</p>
+                <p>Rue Caroline 7, 1227 Genève | Téléphone: <a href="tel:+41223014049" style="color: #e67e22;">+41 22 301 40 49</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
